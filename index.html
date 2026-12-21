@@ -25,45 +25,38 @@
     }
 
 .header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      background: linear-gradient(135deg, #00338d 0%, #0047ba 100%); /* o sólido: #003da5 */
       color: #fff;
-      padding: 12px 20px;
+      padding: 6px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
+      gap: 12px;
+      overflow: hidden;
     }
-
-.header-left {
+    .header-left {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
-      gap: 10px;
     }
-
-.header-logo {
-      height: 32px;
-      width: auto;
+    .header-logo {
+      width: 100%;
+      max-height: 88px;
+      height: auto;
       display: block;
       object-fit: contain;
-      border-radius: 6px;
-      background: #ffffff;
-      padding: 3px 6px;
+      object-position: left center;
     }
-
-
-.header-id {
-      background: rgba(255, 255, 255, 0.2);
-      padding: 3px 10px;
+    .header-id {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 11px;
       border-radius: 12px;
       font-size: 12px;
+      font-weight: 600;
       flex-shrink: 0;
       display: none;
     }
-
-
     .body-content {
       padding: 24px;
     }
@@ -206,10 +199,9 @@
 </head>
 <body>
   <div class="card">
-    <div class="header">
+<div class="header">
       <div class="header-left">
-        <img src="mass_logo.webp" alt="Mass" class="header-logo" onerror="this.style.display='none'">
-        <span>Biblioteca de Oficina</span>
+        <img src="mass_library.png" alt="Mass Library" class="header-logo">
       </div>
       <span id="headerId" class="header-id"></span>
     </div>
@@ -311,7 +303,7 @@
     }
 
     function renderLibro(libro) {
-      document.title = (libro.titulo || 'Libro') + ' | Biblioteca de Oficina';
+      document.title = (libro.titulo || 'Libro') + ' | Mass Library';
 
       const headerId = document.getElementById('headerId');
       headerId.textContent = libro.id;
